@@ -42,7 +42,10 @@ jobs:
 
       - name: Accept Android SDK Licenses
         run: |
-          yes | sdkmanager --licenses
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | sort -V | tail -n 1)"
+          for i in {1..20}; do
+            echo y
+          done | "$SDKMANAGER" --licenses
 
       - name: Install Android SDK
         run: |
@@ -69,10 +72,7 @@ jobs:
           fi
 
           PROJECT_DIR=$(dirname "$SETTINGS")
-
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
-          echo "Found project: $PROJECT_DIR"
 
       - name: Build Debug APK
         run: |
